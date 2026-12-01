@@ -212,6 +212,9 @@ h4{font:600 18px/1.3 var(--f-texto)}
 form.enlace{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 form.enlace input{flex:1 1 15rem;min-width:0;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--linea);background-color:var(--panel);color:var(--papel);font:400 16px/1 var(--f-texto)}
 form.enlace input::placeholder{color:var(--gris)}
+form.enlace .acepto{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.4;color:var(--gris-claro);text-align:left}
+form.enlace .acepto input{flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;margin:1px 0 0;border-radius:4px;accent-color:var(--acento)}
+form.enlace .acepto a{color:inherit;text-underline-offset:3px}
 form.enlace input:focus-visible{outline-offset:2px}
 /* móvil y tablet: el cierre es más alto que la pantalla; el texto empieza debajo de la pared vacía y va en panel oscuro para que, al bajar a las dudas, no se lea encima del marco */
 @media (max-width:899px){
@@ -413,6 +416,11 @@ form.enlace input:focus-visible{outline-offset:2px}
       <form class="enlace" id="form-enlace" novalidate>
         <label class="oculto" for="campo-enlace">El enlace de tu tienda o tu Instagram</label>
         <input id="campo-enlace" name="enlace" type="text" inputmode="url" autocomplete="url" placeholder="El enlace de tu tienda o tu Instagram">
+        <label class="oculto" for="campo-nombre">Tu nombre</label>
+        <input id="campo-nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Tu nombre">
+        <label class="oculto" for="campo-wa">Tu WhatsApp</label>
+        <input id="campo-wa" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="Tu WhatsApp">
+        <label class="acepto"><input id="campo-acepto" name="consentimiento" type="checkbox"> <span>Acepto que Clipeya guarde estos datos para contestarme (<a href="privacidad.html">privacidad</a>).</span></label>
         <button class="boton" type="submit">Enviar por WhatsApp</button>
       </form>
       <p class="error" id="error-enlace" hidden>Pega un enlace (empieza por http, www o @).</p>
@@ -463,9 +471,18 @@ form.enlace input:focus-visible{outline-offset:2px}
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const v = campo.value.trim();
-    if (!/^(https?:\/\/|www\.|@)\S+/i.test(v)) { error.hidden = false; campo.focus(); return; }
+    const falla = (txt, el) => { error.textContent = txt; error.hidden = false; el.focus(); };
+    if (!/^(https?:\/\/|www\.|@)\S+/i.test(v)) return falla('Pega un enlace (empieza por http, www o @).', campo);
+    const cNombre = document.getElementById('campo-nombre'), cWa = document.getElementById('campo-wa'), cOk = document.getElementById('campo-acepto');
+    const nombre = cNombre.value.trim(), wa = cWa.value.trim(), cifras = wa.replace(/\D/g, '');
+    if (nombre.length < 2) return falla('Dinos tu nombre.', cNombre);
+    if (!/^\+?[\d\s().-]+$/.test(wa) || cifras.length < 9 || cifras.length > 15) return falla('Pon tu WhatsApp (de 9 a 15 cifras).', cWa);
+    if (!cOk.checked) return falla('Marca la casilla para que podamos guardar tus datos y contestarte.', cOk);
     error.hidden = true;
-    const texto = 'Hola, os mando mi enlace para que me devolváis 3 capturas de lo que ve mi cliente en el móvil: ' + v;
+    // El lead queda apuntado en el CRM de Clipeya; si falla, el WhatsApp de abajo sigue saliendo igual.
+    try { fetch('https://agentes-ia-andy-gerard-production.up.railway.app/api/lead-web', { method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enlace: v, nombre, whatsapp: wa, consentimiento: true }) }).catch(() => {}); } catch (e) {}
+    const texto = 'Hola, os mando mi enlace para que me devolváis 3 capturas de lo que ve mi cliente en el móvil: ' + v + ' · Soy ' + nombre + '.';
     window.open('https://wa.me/' + ((window.CONFIG && CONFIG.WA) || '34623581270') + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 </script>
