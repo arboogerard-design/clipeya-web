@@ -199,6 +199,28 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
 .bento .caso p{font-size:16.5px;color:#DCE4F5}
 .vid.real{margin:0;aspect-ratio:296/528}
 @media (max-width:900px){.bento{grid-template-columns:1fr;max-width:520px}.bento .caso.grande,.bento .caso.ancho{grid-row:auto;grid-column:auto}}
+
+/* v3: tarjeta comparativa al tamaño del referente (ancho 672, título 30 px con 2.ª línea azul brillante, filo claro) */
+.cita{padding:26px 28px;border:1px solid rgba(160,190,255,.55);box-shadow:0 0 0 1px rgba(91,140,255,.15),0 0 46px rgba(62,123,250,.28)}
+.cita b{font-size:30px;line-height:1.12;letter-spacing:-.4px}
+.cita b em{text-shadow:0 0 18px rgba(79,123,255,.65)}
+.cita small{display:block;margin-top:12px;font-size:15.5px}
+/* v3: mapa como el referente: lienzo de 735 px + línea vertical de 4 nodos + tarjeta META abajo a la derecha */
+.mapa3{display:grid;grid-template-columns:735px 1fr;gap:0 40px;margin-top:70px;position:relative}
+.linea4{position:relative;min-height:640px}
+.linea4::before{content:"";position:absolute;left:15px;top:16px;bottom:52px;width:2px;background:linear-gradient(180deg,#1C2E66,#2A3F86)}
+.n4{position:absolute;left:0;display:flex;align-items:flex-start;gap:16px}
+.n4 i{width:32px;height:32px;border-radius:50%;border:2px solid #3A5BB8;background:#0A1636;color:#CFE0FF;font-style:normal;font-weight:700;font-size:13px;display:grid;place-items:center;flex:none;box-shadow:0 0 12px rgba(62,123,250,.35)}
+.n4 div{max-width:300px}
+.n4 small{display:block;font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:2px;font-size:10.5px;color:#4FC3FF;margin-bottom:4px}
+.n4 b{display:block;font-size:15.5px;line-height:1.3}
+.n4 p{font-size:13.5px;color:var(--gris);line-height:1.45;margin-top:4px}
+.meta4{position:absolute;left:46px;right:0;bottom:0;border:1px dashed rgba(120,160,255,.6);border-radius:16px;padding:18px 22px;background:linear-gradient(180deg,#0E2160,#0A1846)}
+.meta4 small{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:2.5px;font-size:11px;color:#4FC3FF}
+.meta4 b{display:block;font-family:Archivo,sans-serif;font-size:22px;line-height:1.15;margin-top:6px}
+.cierre .cta.arriba{margin:0 auto 46px;display:block}
+.av.foto img.cobari{object-position:96% 70%;transform:scale(1.35);transform-origin:80% 70%}
+@media (max-width:1100px){.mapa3{grid-template-columns:1fr}.linea4{min-height:0;margin-top:30px;display:flex;flex-direction:column;gap:22px}.n4,.meta4{position:static}.linea4::before{display:none}}
 </style>
 </head>
 <body>
@@ -236,7 +258,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
 <section class="blo" id="b3">
  <div class="ante">Cómo lo montamos</div>
  <h2 class="h2">Lo que montamos, paso a paso</h2>
- <div class="mapa">
+ <div class="mapa mapa3">
   <div class="lienzo">
    <svg viewBox="0 0 1000 560" preserveAspectRatio="none"><path d="M60 500 C 220 470, 260 380, 360 360 S 540 300, 600 240 S 800 150, 920 70"/></svg>
    <div class="nodo" style="left:12%;top:86%"><i>·</i><b>Hoy</b>Todo a mano y el móvil sin parar</div>
@@ -244,10 +266,12 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
    <div class="nodo" style="left:60%;top:43%"><i>2</i>Nadie sin respuesta</div>
    <div class="nodo meta" style="left:90%;top:14%"><i>★</i><b>Meta</b>Tu tiempo, de vuelta</div>
   </div>
-  <div class="lista-pasos">
-   <div class="lp"><small>Paso 01</small><b>Anuncios y página que traen clientes.</b><p>Anuncios para la gente de tu zona y una página que da cita en un minuto.</p><em>Resultado · clientes que llegan solos</em></div>
-   <div class="lp"><small>Paso 02</small><b>Alguien contesta y agenda por ti.</b><p>Cada mensaje y cada llamada perdida tienen respuesta, también de noche y en fin de semana.</p><em>Resultado · nadie se queda sin respuesta</em></div>
-   <div class="lp"><small>Paso 03</small><b>Todos tus clientes en una pantalla.</b><p>Quién ha escrito, quién tiene cita y quién no ha vuelto. Lo ves de un vistazo.</p><em>Resultado · tú decides con datos</em></div>
+  <div class="linea4">
+   <div class="n4" style="top:0"><i>1</i><div><small>PASO 01</small><b>Anuncios y página que traen clientes.</b><p>Anuncios para la gente de tu zona y una página que da cita en un minuto.</p></div></div>
+   <div class="n4" style="top:200px"><i>2</i><div><small>PASO 02</small><b>Alguien contesta y agenda por ti.</b><p>Cada mensaje y cada llamada perdida tienen respuesta, también de noche y en fin de semana.</p></div></div>
+   <div class="n4" style="top:410px"><i>3</i><div><small>PASO 03</small><b>Todos tus clientes en una pantalla.</b><p>Quién ha escrito, quién tiene cita y quién no ha vuelto, de un vistazo.</p></div></div>
+   <div class="n4" style="bottom:28px"><i>★</i></div>
+   <div class="meta4"><small>META</small><b>Tu tiempo, de vuelta, con el negocio contestando y agendando solo</b></div>
   </div>
  </div>
  <div class="centro"><button class="cta" data-abrir>Quiero que me lo montéis</button></div>
@@ -256,7 +280,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
 <section class="blo" id="b4">
  <h2 class="h2" style="text-align:center">Así trabajamos, con proyectos reales</h2>
  <div class="bento">
-  <div class="caso grande"><div class="av foto"><img src="img/obras/cobari_pc.jpg" alt="Web de Cobari, electricidad y fontanería" loading="lazy"></div><div><small>COBARI · ELECTRICIDAD Y FONTANERÍA</small><p>Una web para un electricista: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla.</p></div></div>
+  <div class="caso grande"><div class="av foto"><img class="cobari" src="img/obras/cobari_pc.jpg" alt="Web de Cobari, electricidad y fontanería" loading="lazy"></div><div><small>COBARI · ELECTRICIDAD Y FONTANERÍA</small><p>Una web para un electricista: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla.</p></div></div>
   <div class="caso"><div class="av foto"><img src="img/obras/crm_ficha.jpg" alt="Ficha de cliente del panel, con los datos difuminados" loading="lazy"></div><small>NUESTRO PANEL</small><p>Cada cliente, en su sitio: cada negocio con sus fallos medidos, el primer mensaje listo y lo que toca hacer hoy.</p></div>
   <div class="caso"><div class="av foto"><img src="img/obras/nolessia_movil.jpg" alt="Tienda Nolessia en el móvil" loading="lazy"></div><small>NOLESSIA</small><p>Nuestra propia tienda, hecha por nosotros y pensada para comprar desde el móvil. Está en vivo.</p></div>
   <div class="caso ancho"><div class="av foto"><img src="img/obras/clipeya_pc.jpg" alt="Web de Clipeya" loading="lazy"></div><small>CLIPEYA</small><p>Nuestra propia web: webs, tiendas, CRM, chat y automatizaciones para negocios que venden online. Todo lo que enseñamos lo hicimos nosotros.</p></div>
@@ -288,6 +312,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
 </section>
 
 <section class="cierre" id="b7">
+ <button class="cta arriba" data-abrir>Quiero recuperar mi tiempo</button>
  <div class="ante">Videollamada de 15 minutos · Te escribimos por WhatsApp</div>
  <h2>Tu tiempo empieza a volver rellenando esto</h2>
  <button class="cta" data-abrir>Quiero que me escribáis</button>
@@ -320,7 +345,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
 </div>
 
 <script>
-// Número de WhatsApp de Clipeya: PENDIENTE (lo decide el coordinador). Vacío = el formulario avisa «falta configurar» y nada sale del navegador.
+// Número de WhatsApp de Gerard (el mismo de la web de Clipeya), dato de PC1 del 2-dic. Si se deja vacío, el formulario avisa «falta configurar» y no sale nada.
 const WA_NUMERO = '34623581270';   // WhatsApp de Gerard (el de la web de Clipeya), dato de PC1 2-dic
 const frases=['Para negocios que ya venden','Lo montamos nosotros','Tú no tocas nada','Todos tus clientes en una pantalla','Nadie se queda sin respuesta'];
 const pista=document.getElementById('pista');pista.innerHTML=[...frases,...frases,...frases,...frases].map(f=>`<span>${f}</span>`).join('');
