@@ -178,6 +178,27 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
  .pildora{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* v2: tarjetas con trabajo real (círculo = recorte de la captura) y vídeos reales con marco de reproductor */
+.av.foto{border:2px solid #4F7BFF;box-shadow:0 0 0 4px rgba(79,123,255,.18),0 0 26px rgba(79,123,255,.35);overflow:hidden;padding:0}
+.av.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.caso{background:radial-gradient(60% 55% at 85% 8%,rgba(46,92,220,.55),transparent 70%),linear-gradient(180deg,#0B1D4A,#071334)}
+.videos.tres{grid-template-columns:repeat(3,minmax(0,296px));justify-content:center}
+.vid.real{border:1px solid rgba(255,255,255,.14);padding:0;overflow:hidden;background:#000}
+.vid.real::before,.vid.real::after{display:none}
+.vid.real video{width:100%;height:100%;object-fit:cover;display:block}
+.vid.real figcaption{position:absolute;left:14px;right:14px;top:14px;font-size:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);font-weight:600}
+@media (max-width:760px){.videos.tres{grid-template-columns:1fr 1fr}}
+
+/* v2: rejilla de tarjetas medida en el referente (x 165-1275 a 1440: 383 + 347 + 347, huecos de 17; filas de 345 y 290) */
+.bento{display:grid;grid-template-columns:383px 1fr 1fr;grid-auto-rows:minmax(290px,auto);gap:17px;max-width:1112px;margin:58px auto 0}
+.bento .caso{padding:28px}
+.bento .av{width:95px;height:95px}
+.bento .caso.grande .av{width:160px;height:160px}
+.bento .caso.grande p{font-size:24px}
+.bento .caso p{font-size:16.5px;color:#DCE4F5}
+.vid.real{margin:0;aspect-ratio:296/528}
+@media (max-width:900px){.bento{grid-template-columns:1fr;max-width:520px}.bento .caso.grande,.bento .caso.ancho{grid-row:auto;grid-column:auto}}
 </style>
 </head>
 <body>
@@ -232,6 +253,26 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
  <div class="centro"><button class="cta" data-abrir>Quiero que me lo montéis</button></div>
 </section>
 
+<section class="blo" id="b4">
+ <h2 class="h2" style="text-align:center">Así trabajamos, con proyectos reales</h2>
+ <div class="bento">
+  <div class="caso grande"><div class="av foto"><img src="img/obras/cobari_pc.jpg" alt="Web de Cobari, electricidad y fontanería" loading="lazy"></div><div><small>COBARI · ELECTRICIDAD Y FONTANERÍA</small><p>Una web para un electricista: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla.</p></div></div>
+  <div class="caso"><div class="av foto"><img src="img/obras/crm_ficha.jpg" alt="Ficha de cliente del panel, con los datos difuminados" loading="lazy"></div><small>NUESTRO PANEL</small><p>Cada cliente, en su sitio: cada negocio con sus fallos medidos, el primer mensaje listo y lo que toca hacer hoy.</p></div>
+  <div class="caso"><div class="av foto"><img src="img/obras/nolessia_movil.jpg" alt="Tienda Nolessia en el móvil" loading="lazy"></div><small>NOLESSIA</small><p>Nuestra propia tienda, hecha por nosotros y pensada para comprar desde el móvil. Está en vivo.</p></div>
+  <div class="caso ancho"><div class="av foto"><img src="img/obras/clipeya_pc.jpg" alt="Web de Clipeya" loading="lazy"></div><small>CLIPEYA</small><p>Nuestra propia web: webs, tiendas, CRM, chat y automatizaciones para negocios que venden online. Todo lo que enseñamos lo hicimos nosotros.</p></div>
+ </div>
+ <div class="centro"><button class="cta" data-abrir>Quiero algo así para mi negocio</button></div>
+</section>
+
+<section class="blo" id="b5">
+ <h2 class="h2">Grabaciones reales de lo que montamos</h2>
+ <div class="videos tres">
+  <figure class="vid real"><video src="img/obras/cobari_pc.mp4" poster="img/obras/cobari_pc.jpg" controls muted playsinline preload="metadata"></video><figcaption>Web de Cobari</figcaption></figure>
+  <figure class="vid real"><video src="img/obras/crm_pc.mp4" poster="img/obras/crm_pc.jpg" controls muted playsinline preload="metadata"></video><figcaption>Nuestro panel (datos difuminados)</figcaption></figure>
+  <figure class="vid real"><video src="img/obras/nolessia_pc.mp4" poster="img/obras/nolessia_pc.jpg" controls muted playsinline preload="metadata"></video><figcaption>Tienda Nolessia</figcaption></figure>
+ </div>
+</section>
+
 <section class="blo" id="b6">
  <div class="quien">
   <div class="foto"><img src="img/gerard_hero.jpg" alt="Gerard, cofundador de Clipeya"></div>
@@ -240,7 +281,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
    <h2 class="h2">Somos Clipeya</h2>
    <p>Montamos el sistema que trae clientes, les contesta y los ordena, para negocios que ya venden y cuyo dueño vive pegado al móvil.</p>
    <p>No te vendemos herramientas para que aprendas a usarlas. Lo montamos nosotros, lo llevamos contigo mes a mes y tú no tocas nada.</p>
-   <p>Te lo contamos uno a uno, con tu negocio delante: qué te quita tiempo hoy y qué montaríamos primero.</p>
+   <p>Te lo contamos uno a uno, con tu negocio delante: qué te quita tiempo hoy y qué montaríamos primero.</p><p>Somos Gerard y Andy. Clipeya AI Lab es nuestro estudio, y todo lo que has visto en esta página lo hicimos nosotros. Lo que entregamos es tuyo y tus cuentas siguen a tu nombre. Cada mes lo vigilamos, arreglamos y mejoramos. Sin permanencia: si paras, terminamos de entregarte el mes que ya has pagado.</p><p>No prometemos cifras de ventas. Te entregamos lo acordado, lo medimos y te decimos con claridad qué funciona y qué no.</p>
    <div class="linea-t"><div><b class="viejo">Antes</b><span class="viejo">El dueño contesta todo</span></div><div><b class="viejo">Después</b><span class="viejo">Contratar a alguien más</span></div><div><b>Hoy</b><span style="color:var(--azul)">Tenerlo montado</span></div></div>
   </div>
  </div>
