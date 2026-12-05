@@ -5,10 +5,11 @@ window.CONFIG = {
   WA: '34623581270',
   WA_CONFIRMADO: true,
   LEGAL: {
-    titular: '[pendiente datos fiscales]',
-    nif: '[pendiente datos fiscales]',
-    domicilio: '[pendiente datos fiscales]',
-    email: '[pendiente datos fiscales]',
+    // HUECOS QUE SOLO PUEDE RELLENAR GERARD (quien factura): no se inventan. Se escriben aquí, nunca en un chat.
+    titular: '[pendiente: nombre o razón social de quien factura]',
+    nif: '[pendiente: NIF de quien factura]',
+    domicilio: '[pendiente: domicilio fiscal]',
+    email: '[pendiente: correo de contacto]',
     actualizado: '25 de noviembre de 2026',
   },
 };
