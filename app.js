@@ -1,8 +1,11 @@
-// app.js · galería circular 3D de la portada de Clipeya (three.js r160).
+// app.js · galería circular 3D de la portada de Clipeya (three.js r160). Revisión 7-dic: más obra real, el sistema de 4 piezas en el centro,
+//   calidad adaptativa (baja la resolución si el móvil no llega) y luz horneada (todo el brillo son texturas pintadas una vez, sin luces en tiempo real).
 // Qué hace: cuelga en un anillo las capturas y grabaciones reales de nuestras webs y mueve la cámara con el scroll:
 //   desde arriba (portada) → dentro, delante de cada obra (secciones) → delante del hueco vacío «tu tienda» (cierre).
 // Sin WebGL, con fallo de carga o con «reducir movimiento», la página se lee igual (texto en el HTML + imagen de respaldo).
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+// three.js se pide DESPUÉS del primer pintado (import dinámico): sus 600 KB no compiten con el texto, que es el LCP en móvil
+const URL_THREE = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
+let THREE = null;
 
 const raiz = document.documentElement;
 const lienzo = document.getElementById('escena');
@@ -10,14 +13,18 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const token = (n) => getComputedStyle(raiz).getPropertyValue(n).trim();
 const C = { tinta: token('--tinta'), panel: token('--panel'), papel: token('--papel'), gris: token('--gris'), acento: token('--acento') };
 
-let renderer = null;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
-} catch (e) {
-  renderer = null;
-}
-if (renderer) arrancar(renderer).catch(() => lienzo.remove());
-else lienzo.remove();
+const empezar3D = async () => {
+  try { THREE = await import(URL_THREE); } catch (e) { lienzo.remove(); return; }
+  let renderer = null;
+  try { renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
+  if (renderer) arrancar(renderer).catch(() => lienzo.remove());
+  else lienzo.remove();
+};
+// el 3D arranca cuando la página ha cargado lo suyo (texto, fuente y fondo) o, como mucho, a los 2,5 s
+let lanzado = false;
+const lanzar = () => { if (lanzado) return; lanzado = true; requestAnimationFrame(() => setTimeout(empezar3D, 0)); };
+if (document.readyState === 'complete') lanzar(); else addEventListener('load', lanzar, { once: true });
+setTimeout(lanzar, 2500);
 
 async function arrancar(renderer) {
   const V3 = THREE.Vector3;
@@ -28,24 +35,38 @@ async function arrancar(renderer) {
 
   const escena = new THREE.Scene();
   escena.background = new THREE.Color(C.tinta);
-  escena.fog = new THREE.Fog(new THREE.Color(C.tinta), 10, 30);
+  escena.fog = new THREE.Fog(new THREE.Color(C.tinta), 12, 36);
   const camara = new THREE.PerspectiveCamera(50, 1, 0.1, 120);
+  let fovBase = 50;
 
   // ---------- las obras ----------
-  const R = 6.2;
-  const ALTO = 3.0;
-  const FILAS = [1.6, 4.85];
-  const OBRAS = {  // v9: todo es trabajo real nuestro, grabado de la pantalla (los datos de clientes, difuminados)
+  const R = 7.4;
+  const ALTO = 2.9;
+  const FILAS = [1.6, 4.9];
+  const K = R / 6.2;  // escala respecto a la galería aprobada (distancias de cámara y niebla)
+  const OBRAS = {  // todo es trabajo real nuestro (grabado o capturado); marcas, caras, nombres y cifras de terceros, difuminados
     nolessia_pc: { src: 'obras/nolessia_pc.jpg', video: 'obras/nolessia_pc.mp4', a: 1.6 },
     nolessia_movil: { src: 'obras/nolessia_movil.jpg', a: 390 / 844 },
     cobari_pc: { src: 'obras/cobari_pc.jpg', video: 'obras/cobari_pc.mp4', a: 1.6 },
     crm: { src: 'obras/crm_pc.jpg', video: 'obras/crm_pc.mp4', a: 1.6 },
-    crm_ficha: { src: 'obras/crm_ficha.jpg', a: 1.6 },
-    clipeya_pc: { src: 'obras/clipeya_pc.jpg', a: 1.6 },
-    hueco: { src: 'obras/hueco_cobari.jpg', a: 0.8 },  // vuelta 2: ya no es un marco vacío; ejemplo real con «Así quedaría la tuya»
+    hueco: { src: null, a: 0.8 },  // pintado en lienzo con Geist (la imagen anterior llevaba un rótulo en serifa: regla 20)
+    sis_anuncio: { src: 'obras/sis_anuncio.jpg', a: 0.8 },
+    sis_registro: { src: 'obras/sis_registro.jpg', a: 1.6 },
+    sis_video: { src: 'obras/sis_video.jpg', a: 1.6 },
+    sis_llamada: { src: 'obras/sis_llamada.jpg', a: 1.6 },
+    sis_panel: { src: 'obras/sis_panel.jpg', a: 1.6 },
+    wa_panel: { src: 'obras/wa_panel.jpg', a: 1.6 },
+    amida3d: { src: 'obras/amida3d.jpg', a: 1.6 },
+    motor: { src: 'obras/motor.jpg', a: 1.6 },
+    dental: { src: 'obras/dental.jpg', a: 1.6 },
+    fisio: { src: 'obras/fisio.jpg', a: 1.6 },
+    asistente: { src: 'obras/asistente.jpg', a: 1.6 },
+    coach: { src: 'obras/coach.jpg', a: 1.6 },
+    tatuajes: { src: 'obras/tatuajes.jpg', a: 1.6 },
+    alta: { src: 'obras/alta.jpg', a: 1.6 },
   };
-  const FILA_A = ['nolessia_pc', 'nolessia_movil', 'crm', 'crm_ficha', 'cobari_pc', 'clipeya_pc', 'hueco'];
-  const FILA_B = ['clipeya_pc', 'crm_ficha', 'nolessia_movil', 'cobari_pc', 'nolessia_pc', 'crm'];
+  const FILA_A = ['nolessia_pc', 'nolessia_movil', 'sis_registro', 'sis_video', 'crm', 'wa_panel', 'amida3d', 'cobari_pc', 'motor', 'hueco'];
+  const FILA_B = ['sis_anuncio', 'sis_panel', 'dental', 'fisio', 'asistente', 'coach', 'tatuajes', 'alta', 'sis_llamada'];
 
   const gestor = new THREE.LoadingManager();
   const cargador = new THREE.TextureLoader(gestor);
@@ -63,7 +84,7 @@ async function arrancar(renderer) {
     return t;
   };
 
-  await Promise.race([document.fonts.load('92px "Instrument Serif"'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
+  await Promise.race([document.fonts.load('600 92px "Geist"'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
 
   function texturaHueco() {
     const c = document.createElement('canvas');
@@ -73,9 +94,9 @@ async function arrancar(renderer) {
     g.setLineDash([22, 16]); g.lineWidth = 6; g.strokeStyle = C.acento;
     g.beginPath(); g.roundRect(34, 34, 532, 682, 26); g.stroke();
     g.fillStyle = C.papel; g.textAlign = 'center';
-    g.font = '400 104px "Instrument Serif", Georgia, serif';
-    g.fillText('Tu tienda', 300, 380);
-    g.fillStyle = C.gris; g.font = '400 34px "Instrument Sans", system-ui, sans-serif';
+    g.font = '600 96px "Geist", system-ui, sans-serif';
+    g.fillText('Tu negocio', 300, 380);
+    g.fillStyle = C.gris; g.font = '400 34px "Geist", system-ui, sans-serif';
     g.fillText('aquí, en la pared', 300, 446);
     return voltear(new THREE.CanvasTexture(c));
   }
@@ -126,7 +147,7 @@ async function arrancar(renderer) {
   // vídeos reales: el cartel primero; cuando el vídeo tiene imagen, pasa a vídeo
   for (const id of Object.keys(OBRAS).filter((k) => OBRAS[k].video)) {  // v9: todos los que tienen vídeo
     const v = document.createElement('video');
-    Object.assign(v, { src: OBRAS[id].video, muted: true, loop: true, playsInline: true, preload: 'auto', crossOrigin: 'anonymous' });
+    Object.assign(v, { src: OBRAS[id].video, muted: true, loop: true, playsInline: true, preload: movilEstrecho() ? 'metadata' : 'auto', crossOrigin: 'anonymous' });
     v.setAttribute('playsinline', '');
     v.dataset.id = id;
     // el cartel se queda hasta que el vídeo tiene un fotograma de verdad (si no, el panel sale negro)
@@ -183,8 +204,48 @@ async function arrancar(renderer) {
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   }
   const chispa = new THREE.Sprite(new THREE.SpriteMaterial({ map: texturaChispa(), transparent: true, depthWrite: false }));
-  chispa.scale.setScalar(1.35); chispa.position.set(0, 3.4, 0);
+  chispa.scale.setScalar(1.35); chispa.position.set(0, 3.25, 0);
   escena.add(chispa);
+
+  // ---------- el sistema: 4 piezas alrededor de la chispa, unidas por un circuito por el que corren los contactos ----------
+  // luz horneada: los halos son texturas radiales pintadas una vez; las líneas, tubos finos con mezcla aditiva (sin luces ni sombras en tiempo real)
+  const sistema = new THREE.Group(); escena.add(sistema);
+  const HUB = new V3(0, 3.25, 0), RS = 2.05;
+  const NOMBRES = ['Web', 'Embudo', 'WhatsApp', 'CRM'];
+  function texturaNombre(txt) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgba(11,11,12,.72)'; g.beginPath(); g.roundRect(8, 24, 496, 80, 40); g.fill();
+    g.strokeStyle = 'rgba(240,239,236,.28)'; g.lineWidth = 2; g.stroke();
+    g.fillStyle = C.papel; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = '600 46px "Geist", system-ui, sans-serif'; g.fillText(txt, 256, 66);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  }
+  const brilloTex = canvasRadial(128, [[0, rgba(1)], [0.25, rgba(0.55)], [0.6, rgba(0.12)], [1, rgba(0)]]);
+  const nodos = NOMBRES.map((n, i) => {
+    const a = -Math.PI / 2 + i * Math.PI / 2 + Math.PI / 4;
+    const p = new V3(HUB.x + Math.cos(a) * RS, HUB.y + (i % 2 ? 0.28 : -0.28), HUB.z + Math.sin(a) * RS);
+    const luz = new THREE.Sprite(new THREE.SpriteMaterial({ map: brilloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    luz.scale.setScalar(1.1); luz.position.copy(p);
+    const etiqueta = new THREE.Sprite(new THREE.SpriteMaterial({ map: texturaNombre(n), transparent: true, depthWrite: false }));
+    etiqueta.scale.set(1.24, 0.31, 1); etiqueta.position.copy(p).add(new V3(0, 0.46, 0));
+    sistema.add(luz, etiqueta);
+    return { p, luz, etiqueta, brillo: 0.5 };
+  });
+  const circuito = new THREE.CatmullRomCurve3(nodos.map((n) => n.p), true, 'centripetal');
+  const matLinea = new THREE.MeshBasicMaterial({ color: acentoRGB, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending });
+  sistema.add(new THREE.Mesh(new THREE.TubeGeometry(circuito, 180, 0.014, 6, true), matLinea));
+  const matRadio = new THREE.MeshBasicMaterial({ color: new THREE.Color(C.papel), transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending });
+  nodos.forEach((n) => sistema.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(HUB, n.p), 1, 0.006, 4, false), matRadio)));
+  // contactos que recorren el circuito (tabla precalculada: 512 puntos; 0 cálculos de curva por fotograma)
+  const TABLA = circuito.getSpacedPoints(512);
+  const NC = 72, posC = new Float32Array(NC * 3), faseC = new Float32Array(NC);
+  for (let i = 0; i < NC; i++) faseC[i] = (i / NC + ((i * 0.618) % 1) * 0.02) % 1;
+  const geoC = new THREE.BufferGeometry(); geoC.setAttribute('position', new THREE.BufferAttribute(posC, 3));
+  const contactos = new THREE.Points(geoC, new THREE.PointsMaterial({ color: new THREE.Color('#ffd2c2'), size: 0.075, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, map: canvasRadial(64, [[0, 'rgba(255,255,255,1)'], [0.4, 'rgba(255,255,255,.5)'], [1, 'rgba(255,255,255,0)']]) }));
+  contactos.frustumCulled = false;
+  sistema.add(contactos);
+  let recorrido = 0;
 
   const N = 240, pos = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
@@ -204,8 +265,13 @@ async function arrancar(renderer) {
     const tanV = Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
     if (clave === 'arriba') {
       // móvil: el anillo más cerca y en la mitad de arriba, para que el titular quede debajo
-      if (movil) return { pos: new V3(0, 15.5, 12.5), tgt: new V3(0, -2.6, 0), orbita: 1, foco: null };
-      return { pos: new V3(0, 12.5, 10.5), tgt: new V3(0, 1.2, 0), orbita: 1, foco: null };
+      if (movil) return { pos: new V3(0, 15.5 * K, 12.5 * K), tgt: new V3(0, -2.6 * K, 0), orbita: 1, foco: null, sis: 0 };
+      return { pos: new V3(0, 12.5 * K, 10.5 * K), tgt: new V3(0, 1.2, 0), orbita: 1, foco: null, sis: 0 };
+    }
+    if (clave === 'sistema') {
+      // dentro del anillo, delante del sistema: en escritorio el sistema queda a la derecha (el texto, a la izquierda); en móvil, arriba
+      if (movil) return { pos: new V3(0, HUB.y + 3.9, 6.3), tgt: new V3(0, HUB.y - 1.9, -0.6), orbita: 0, foco: null, sis: 1 };
+      return { pos: new V3(-1.2, HUB.y + 2.3, 6.2), tgt: new V3(-1.45, HUB.y - 0.55, 0), orbita: 0, foco: null, sis: 1 };
     }
     const partes = clave.split(':');
     if (partes[0] === 'sala') {
@@ -213,7 +279,7 @@ async function arrancar(renderer) {
       const a = THREE.MathUtils.degToRad(+partes[1] || 0);
       const y = FILAS[+partes[2] || 0];
       const dir = new V3(Math.sin(a), 0, Math.cos(a));
-      return { pos: new V3(-dir.x * 1.6, y + 0.2, -dir.z * 1.6), tgt: new V3(dir.x * R, y - (movil ? 1.2 : 0.1), dir.z * R), orbita: 0, foco: null };
+      return { pos: new V3(-dir.x * 1.6, y + 0.2, -dir.z * 1.6), tgt: new V3(dir.x * R, y - (movil ? 1.2 : 0.1), dir.z * R), orbita: 0, foco: null, sis: 0 };
     }
     const id = partes[1];
     const filaQuiero = +partes[2] || 0;
@@ -236,7 +302,7 @@ async function arrancar(renderer) {
       tgt = posi.clone().add(adelante.applyAxisAngle(new V3(0, 1, 0), alfa));
       tgt.y = p.y - 0.04;
     }
-    return { pos: posi, tgt, orbita: 0, foco: id, fila: p.fila };
+    return { pos: posi, tgt, orbita: 0, foco: id, fila: p.fila, sis: 0 };
   }
 
   function medir() {
@@ -245,8 +311,9 @@ async function arrancar(renderer) {
     camara.aspect = w / h;
     camara.fov = camara.aspect < 0.8 ? 64 : 50;
     camara.updateProjectionMatrix();
-    escena.fog.near = camara.aspect < 0.8 ? 15 : 10;
-    escena.fog.far = camara.aspect < 0.8 ? 42 : 30;
+    fovBase = camara.fov;
+    escena.fog.near = (camara.aspect < 0.8 ? 15 : 10) * K;
+    escena.fog.far = (camara.aspect < 0.8 ? 42 : 30) * K;
     vistas = secciones.map((s) => vista(s.dataset.vista));
   }
   medir();
@@ -256,12 +323,14 @@ async function arrancar(renderer) {
   const pinza = (x) => Math.min(1, Math.max(0, x));
   const objetivo = { pos: new V3(), tgt: new V3(), orbita: 1, foco: null };
 
+  // con un tramo fijado (GSAP), la sección vive dentro de su «pin-spacer»: la posición buena es la del envoltorio
+  const topDe = (s) => { const p = s.parentElement; return p && p.classList.contains('pin-spacer') ? p.offsetTop : s.offsetTop; };
   function calcularObjetivo() {
     const y = scrollY;
     let i = 0;
-    for (let k = 0; k < secciones.length; k++) if (secciones[k].offsetTop <= y + 1) i = k;
+    for (let k = 0; k < secciones.length; k++) if (topDe(secciones[k]) <= y + 1) i = k;
     const j = Math.min(i + 1, secciones.length - 1);
-    const a = secciones[i].offsetTop, b = secciones[j].offsetTop;
+    const a = topDe(secciones[i]), b = topDe(secciones[j]);
     // en una sección más alta que la pantalla, la cámara se queda quieta en su obra y solo viaja en la última pantalla
     const tramo = Math.min(b - a, innerHeight);
     const t = j === i ? 0 : pinza((y - (b - tramo)) / tramo);
@@ -270,6 +339,7 @@ async function arrancar(renderer) {
     objetivo.pos.lerpVectors(A.pos, B.pos, e);
     objetivo.tgt.lerpVectors(A.tgt, B.tgt, e);
     objetivo.orbita = A.orbita + (B.orbita - A.orbita) * e;
+    objetivo.sis = A.sis + (B.sis - A.sis) * e;
     const deB = e >= 0.5;
     objetivo.foco = deB ? B.foco : A.foco;
     objetivo.fila = (deB ? B.fila : A.fila) || 0;
@@ -336,10 +406,66 @@ async function arrancar(renderer) {
       }
     }
     chispa.material.rotation += quieto ? 0 : dt * 0.25;
-    chispa.material.opacity = Math.pow(pinza((objetivo.orbita - 0.55) / 0.45), 2); // solo desde fuera: dentro se cruzaría delante de la cámara
-    chispa.visible = chispa.material.opacity > 0.01;
+    // la chispa y el sistema: desde fuera (portada) y en el tramo del sistema; en las obras se apagan (se cruzarían delante de la cámara)
+    const verSistema = Math.max(Math.pow(pinza((objetivo.orbita - 0.55) / 0.45), 2), Math.pow(objetivo.sis || 0, 2));
+    chispa.material.opacity = verSistema;
+    chispa.scale.setScalar(1.35 - 0.4 * (objetivo.sis || 0));
+    chispa.visible = verSistema > 0.01;
+    sistema.visible = verSistema > 0.01;
+    if (sistema.visible) {
+      // los contactos corren por el circuito; en el tramo del sistema, más deprisa y se encienden las piezas que ya ha recorrido el scroll
+      const sp = window.__sistema || 0;
+      recorrido = (recorrido + (quieto ? 0 : dt * (0.035 + 0.05 * (objetivo.sis || 0)))) % 1;
+      for (let i = 0; i < NC; i++) {
+        const q = TABLA[Math.floor(((faseC[i] + recorrido) % 1) * 512)];
+        posC[i * 3] = q.x; posC[i * 3 + 1] = q.y; posC[i * 3 + 2] = q.z;
+      }
+      geoC.attributes.position.needsUpdate = true;
+      const activo = (objetivo.sis || 0) > 0.5 ? Math.min(3, Math.floor(sp * 4.4)) : 3;
+      nodos.forEach((n, i) => {
+        const quiero = i <= activo ? 1 : 0.28;
+        n.brillo += (quiero - n.brillo) * suaviza;
+        const pulso = quieto ? 1 : 1 + 0.08 * Math.sin(reloj.elapsedTime * 2.2 + i);
+        n.luz.material.opacity = n.brillo * verSistema;
+        n.luz.scale.setScalar((0.7 + 0.6 * n.brillo) * pulso);
+        n.etiqueta.material.opacity = (0.35 + 0.65 * n.brillo) * Math.pow(objetivo.sis || 0, 2);  // los nombres, solo en el tramo del sistema
+      });
+      matLinea.opacity = 0.55 * verSistema;
+      matRadio.opacity = 0.12 * verSistema;
+      contactos.material.opacity = 0.9 * verSistema;
+    }
+    // el scroll rápido abre un poco el objetivo (como un travelling): hasta +5° y vuelve solo
+    if (!quieto) {
+      const v = Math.abs(scrollY - ultimoY) / Math.max(dt, 0.008);
+      ultimoY = scrollY;
+      velocidad += (Math.min(v / 900, 1) - velocidad) * (1 - Math.exp(-dt * 6));
+      const fov = fovBase + 5 * velocidad;
+      if (Math.abs(fov - camara.fov) > 0.01) { camara.fov = fov; camara.updateProjectionMatrix(); }
+    }
     polvo.rotation.y += quieto ? 0 : dt * 0.01;
     renderer.render(escena, camara);
+    calidad(dt);
+  }
+
+  // ---------- calidad adaptativa: si los fotogramas tardan, baja la resolución por pasos (1,75 → 1,25 → 1 → 0,8) y quita lo decorativo ----------
+  let ultimoY = scrollY, velocidad = 0;
+  const ESCALONES = [Math.min(devicePixelRatio || 1, 1.75), 1.25, 1, 0.8].filter((v, i, a) => i === 0 || v < a[0]);
+  let escalon = 0, muestras = 0, suma = 0, gracia = 150, lentas = 0;
+  function calidad(dt) {
+    if (paraVideo || escalon >= ESCALONES.length - 1 || !lienzo.classList.contains('lista')) return;
+    if (gracia > 0) { gracia--; return; }  // los primeros ~2,5 s tras aparecer (subida de texturas y vídeos) no cuentan
+    muestras++; suma += dt;
+    if (muestras < 90) return;
+    const media = suma / muestras; muestras = 0; suma = 0;
+    lentas = media > 1 / 45 ? lentas + 1 : 0;
+    if (lentas >= 2) {  // dos tandas seguidas por debajo de 45 fotogramas por segundo: un escalón abajo
+      lentas = 0;
+      escalon++;
+      renderer.setPixelRatio(ESCALONES[escalon]);
+      renderer.setSize(innerWidth, innerHeight, false);
+      if (escalon >= 2) { polvo.visible = false; halo.visible = false; }
+    }
+    window.__galeria && (window.__galeria.calidad = { escalon, pixelRatio: ESCALONES[escalon], ms: Math.round(media * 1000) });
   }
 
   gestor.onLoad = () => {
