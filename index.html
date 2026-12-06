@@ -287,7 +287,7 @@ form.enlace input:focus-visible{outline-offset:2px}
 
 <header class="cabecera">
   <a href="#inicio" aria-label="Clipeya AI Lab, inicio"><img src="img/clipeya_spark_horizontal_oscuro.svg" alt="Clipeya AI Lab" width="107" height="26"></a>
-  <a class="hablar" href="https://wa.me/34623581270?text=Hola%2C%20vengo%20de%20la%20web%20de%20Clipeya." target="_blank" rel="noopener">Escríbenos</a>
+  <a class="hablar" href="https://wa.me/34600235411?text=Hola%2C%20vengo%20de%20la%20web%20de%20Clipeya." target="_blank" rel="noopener">Escríbenos</a>
 </header>
 
 <nav class="avance" aria-label="Secciones">
@@ -387,7 +387,7 @@ form.enlace input:focus-visible{outline-offset:2px}
   <li data-precio="redes_reels"><b>Redes y reels · Pro</b><span class="desc">20 publicaciones al mes con 10 reels (avatar, voz y música)</span><span class="px"></span></li>
 </ul>
 <div class="notas-tarifas"><p><strong>¿Necesitas varias cosas?</strong> Montamos packs y proyectos a medida: juntamos lo que necesitas y te damos un presupuesto cerrado por escrito.</p><p><strong>Cómo se paga.</strong> La instalación, al empezar. La cuota, cada mes, con un mínimo de 3 meses y después mes a mes.</p><p><strong>Qué es tuyo.</strong> Dominio, web, tienda y datos van a tu nombre desde el primer día.</p><p><strong>Qué va aparte.</strong> Plan de Shopify, dominio, apps de pago, mensajes de WhatsApp de Meta, licencias y la inversión en anuncios.</p></div>
-<p class="pie">El precio se fija por escrito según el alcance. <a href="https://wa.me/34623581270?text=Hola%2C%20quiero%20pediros%20presupuesto." target="_blank" rel="noopener">Pídenos presupuesto</a></p>
+<p class="pie">El precio se fija por escrito según el alcance. <a href="https://wa.me/34600235411?text=Hola%2C%20quiero%20pediros%20presupuesto." target="_blank" rel="noopener">Pídenos presupuesto</a></p>
 <!--SERVICIOS:FIN-->
     </div>
   </section>
@@ -424,7 +424,7 @@ form.enlace input:focus-visible{outline-offset:2px}
         <button class="boton" type="submit">Enviar por WhatsApp</button>
       </form>
       <p class="error" id="error-enlace" hidden>Pega un enlace (empieza por http, www o @).</p>
-      <a class="otra" href="https://wa.me/34623581270?text=Hola%2C%20quiero%20hablar%20con%20Clipeya." target="_blank" rel="noopener">Prefiero escribiros</a>
+      <a class="otra" href="https://wa.me/34600235411?text=Hola%2C%20quiero%20hablar%20con%20Clipeya." target="_blank" rel="noopener">Prefiero escribiros</a>
       
       <div class="dudas">
         <h3>Dudas, resueltas.</h3>
@@ -444,7 +444,7 @@ form.enlace input:focus-visible{outline-offset:2px}
   // Sin el 3D la página se lee igual: el texto ya está en el HTML y el respaldo es una imagen fija.
   document.documentElement.classList.add('js', 'en-portada');
   // v9: WhatsApp y precios desde config.js y precios.js (los de la web en vivo)
-  const NUM = (window.CONFIG && CONFIG.WA) || '34623581270';
+  const NUM = (window.CONFIG && CONFIG.WA) || '34600235411';
   document.querySelectorAll('a[href*="wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, 'wa.me/' + NUM); });
   const P = window.PRECIOS || {}, eur = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
   document.querySelectorAll('[data-precio]').forEach((li) => { const p = P[li.dataset.precio]; if (!p) return;
@@ -483,7 +483,7 @@ form.enlace input:focus-visible{outline-offset:2px}
     try { fetch('https://agentes-ia-andy-gerard-production.up.railway.app/api/lead-web', { method: 'POST', keepalive: true,
       headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ enlace: v, nombre, whatsapp: wa, consentimiento: true }) }).catch(() => {}); } catch (e) {}
     const texto = 'Hola, os mando mi enlace para que me devolváis 3 capturas de lo que ve mi cliente en el móvil: ' + v + ' · Soy ' + nombre + '.';
-    window.open('https://wa.me/' + ((window.CONFIG && CONFIG.WA) || '34623581270') + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    window.open('https://wa.me/' + ((window.CONFIG && CONFIG.WA) || '34600235411') + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 </script>
 <script type="module" src="app.js"></script>
