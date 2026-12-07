@@ -47,7 +47,7 @@ async function arrancar(renderer) {
   const OBRAS = {  // todo es trabajo real nuestro (grabado o capturado); marcas, caras, nombres y cifras de terceros, difuminados
     nolessia_pc: { src: 'obras/nolessia_pc.jpg', video: 'obras/nolessia_pc.mp4', a: 1.6 },
     nolessia_movil: { src: 'obras/nolessia_movil.jpg', a: 390 / 844 },
-    cobari_pc: { src: 'obras/cobari_pc.jpg', video: 'obras/cobari_pc.mp4', a: 1.6 },
+    reformas_pc: { src: 'obras/reformas_pc.jpg', video: 'obras/reformas_pc.mp4', a: 1.6 },
     crm: { src: 'obras/crm_pc.jpg', video: 'obras/crm_pc.mp4', a: 1.6 },
     hueco: { src: null, a: 0.8 },  // pintado en lienzo con Geist (la imagen anterior llevaba un rótulo en serifa: regla 20)
     sis_anuncio: { src: 'obras/sis_anuncio.jpg', a: 0.8 },
@@ -65,7 +65,7 @@ async function arrancar(renderer) {
     tatuajes: { src: 'obras/tatuajes.jpg', a: 1.6 },
     alta: { src: 'obras/alta.jpg', a: 1.6 },
   };
-  const FILA_A = ['nolessia_pc', 'nolessia_movil', 'sis_registro', 'sis_video', 'crm', 'wa_panel', 'amida3d', 'cobari_pc', 'motor', 'hueco'];
+  const FILA_A = ['nolessia_pc', 'nolessia_movil', 'sis_registro', 'sis_video', 'crm', 'wa_panel', 'amida3d', 'reformas_pc', 'motor', 'hueco'];
   const FILA_B = ['sis_anuncio', 'sis_panel', 'dental', 'fisio', 'asistente', 'coach', 'tatuajes', 'alta', 'sis_llamada'];
 
   const gestor = new THREE.LoadingManager();
@@ -312,9 +312,13 @@ async function arrancar(renderer) {
     camara.fov = camara.aspect < 0.8 ? 64 : 50;
     camara.updateProjectionMatrix();
     fovBase = camara.fov;
+    // en móvil vertical el sistema se encoge alrededor de la chispa para que las 4 piezas y sus nombres quepan dentro del encuadre
+    const es = camara.aspect < 0.8 ? 0.66 : 1;
+    sistema.scale.setScalar(es); sistema.position.copy(HUB).multiplyScalar(1 - es);
     escena.fog.near = (camara.aspect < 0.8 ? 15 : 10) * K;
     escena.fog.far = (camara.aspect < 0.8 ? 42 : 30) * K;
-    vistas = secciones.map((s) => vista(s.dataset.vista));
+    // en móvil vertical, una sección puede pedir otra obra (la versión de móvil de la web) con data-vista-movil
+    vistas = secciones.map((s) => vista((camara.aspect < 0.8 && s.dataset.vistaMovil) || s.dataset.vista));
   }
   medir();
   addEventListener('resize', medir);
@@ -476,7 +480,8 @@ async function arrancar(renderer) {
       entrada = reloj.elapsedTime;
     }
     lienzo.classList.add('lista');
-    document.getElementById('respaldo').style.visibility = 'hidden';
+    // el fotograma fijo del anillo se queda debajo hasta que el lienzo ha terminado de aparecer (sin hueco negro en medio)
+    setTimeout(() => { document.getElementById('respaldo').style.visibility = 'hidden'; }, 1600);
     setTimeout(reproducir, 600);
   };
   addEventListener('scroll', reproducir, { once: true, passive: true });

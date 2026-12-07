@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#0b0b0c">
 <link rel="icon" href="img/clipeya_spark_favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/respaldo.jpg" as="image" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" href="img/respaldo_movil.jpg" as="image" media="(max-aspect-ratio: 4/5)" fetchpriority="high">
 <!-- Revisión 7-dic · se mantiene lo que Gerard aprobó (la galería 3D circular con obra real y la cámara que viaja con el scroll);
      cambia: ángulo «sistema completo que trae clientes», catálogo entero en 4 familias, más obra real difuminada,
      tipografía Geist (sin serifa, regla 20), sistema 3D en el centro del anillo, tramos fijados con GSAP ScrollTrigger y calidad adaptativa. -->
@@ -45,6 +47,7 @@ img{display:block;max-width:100%;height:auto}
 
 #respaldo,#escena{position:fixed;inset:0;width:100%;height:100%}
 #respaldo{background:var(--tinta) url(img/respaldo.jpg) center/cover no-repeat}
+@media (max-aspect-ratio:4/5){#respaldo{background-image:url(img/respaldo_movil.jpg)}}
 #escena{display:block;opacity:0;transition:opacity 1.4s var(--curva)}
 #escena.lista{opacity:1}
 .velo{position:fixed;inset:0;pointer-events:none;background:linear-gradient(to top,var(--v92) 0%,var(--v78) 26%,var(--v55) 38%,var(--velo-nada) 48%)}
@@ -218,9 +221,31 @@ form.enlace .acepto{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;f
 form.enlace .acepto input{flex:0 0 20px;width:20px;height:20px;min-height:0;padding:0;margin:1px 0 0;border-radius:4px;accent-color:var(--acento)}
 form.enlace .acepto a{color:inherit;text-underline-offset:3px}
 @media (max-width:899px){
-  #sistema{align-items:flex-start;padding-top:46svh}
-  #sistema .caja{width:100%;background-color:var(--v80);border:1px solid var(--linea-suave);border-radius:24px;padding:24px}
-  #sistema .caja::before{display:none}
+  #sistema{align-items:flex-start;padding-top:50svh}
+  #sistema .caja{width:100%}
+  #sistema .caja::before{inset:-8% -12% -2%;background:linear-gradient(to bottom,var(--velo-nada) 0%,var(--v78) 14%,var(--v90) 40%)}
+  #sistema h2{font-size:clamp(44px,12.4vw,60px)}
+  .flujo li{grid-template-columns:62px 1fr;padding:18px 0}
+  .flujo .n{font:600 34px/1 var(--f);letter-spacing:-.04em;padding-top:0}
+  .flujo small{display:none}
+  .flujo p{font-size:15px}
+  .obra h2{font-size:clamp(42px,11.6vw,58px)}
+  .obra .pie{font-size:13px;letter-spacing:.02em}
+  #obras .cabeza h2{font-size:clamp(44px,12.4vw,60px)}
+  .tira{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 var(--margen) 10px;scroll-padding:0 var(--margen);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .tira::-webkit-scrollbar{display:none}
+  .tira li{flex:0 0 84vw;max-width:380px;scroll-snap-align:start}
+  .tira .carta{height:100%}
+  .tira .carta figure{aspect-ratio:1/1}
+  .tira .carta img{object-position:30% 0}
+}
+.desliza{display:none;align-items:center;gap:10px;margin:14px 0 0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.desliza::after{content:"";width:48px;height:1px;background:linear-gradient(90deg,var(--acento),transparent)}
+.tira{counter-reset:obra}
+.tira li{counter-increment:obra}
+.carta::after{content:counter(obra,decimal-leading-zero) " / 09";position:absolute;top:16px;left:16px;padding:6px 10px;border-radius:999px;background:rgba(11,11,12,.72);font:500 12px/1 var(--f);letter-spacing:.08em;color:var(--papel);pointer-events:none}
+@media (max-width:899px){.desliza{display:flex}}
+@media (max-width:899px){
   #empezar{align-items:flex-start;padding-top:56svh}
   #empezar .caja{width:100%;max-width:40rem;background-color:var(--panel);border:1px solid var(--linea-suave);border-radius:24px;padding:24px}
   #empezar .caja::before{display:none}
@@ -327,7 +352,7 @@ form.enlace .acepto a{color:inherit;text-underline-offset:3px}
     <p class="rotulo" aria-hidden="true">Academia online<span>[Difuminado por privacidad]</span></p>
   </section>
 
-  <section class="pantalla obra" id="trabajos" data-vista="obra:nolessia_pc" data-nombre="Una tienda de verdad">
+  <section class="pantalla obra" id="trabajos" data-vista="obra:nolessia_pc" data-vista-movil="obra:nolessia_movil" data-nombre="Una tienda de verdad">
     <div class="caja">
       <h2>Una tienda de verdad.</h2>
       <p class="frase">Nolessia es nuestra propia tienda, hecha por nosotros y pensada para comprar desde el móvil.</p>
@@ -363,27 +388,28 @@ form.enlace .acepto a{color:inherit;text-underline-offset:3px}
     <p class="rotulo" aria-hidden="true">Panel de clientes<span>[Difuminado por privacidad]</span></p>
   </section>
 
-  <section class="pantalla obra" id="cobari" data-vista="obra:cobari_pc" data-nombre="Una web para un electricista">
+  <section class="pantalla obra" id="reformas" data-vista="obra:reformas_pc" data-nombre="Una web para una empresa de servicios">
     <div class="caja">
-      <h2>Una web para un electricista.</h2>
-      <p class="frase">Cobari, electricidad y fontanería: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla.</p>
-      <p class="pie">Grabación real de la web que le hicimos.</p>
+      <h2>Una web para una empresa de servicios.</h2>
+      <p class="frase">Electricidad y fontanería: recorres la casa cuarto a cuarto y pides presupuesto de lo que falla.</p>
+      <p class="pie">Grabación real de la web que le hicimos. Marca difuminada.</p>
     </div>
-    <p class="rotulo" aria-hidden="true">Cobari<span>electricidad y fontanería</span></p>
+    <p class="rotulo" aria-hidden="true">Empresa de servicios<span>[Marca difuminada]</span></p>
   </section>
 
   <section class="pantalla" id="obras" data-vista="sala:300:1" data-nombre="Más trabajos">
     <div class="cabeza"><div class="caja">
       <h2>Más trabajos.</h2>
       <p class="frase">Webs, landings y altas hechas para negocios reales. Algunas son demos que preparamos antes de hablar con ellos. Marcas y datos, difuminados.</p>
+      <p class="desliza" aria-hidden="true">Desliza</p>
     </div></div>
     <ul class="tira">
-      <li class="carta"><figure><img src="obras/motor.jpg" alt="Web de un concesionario de coches de ocasión, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Concesionario</h3><span class="fam">Web</span></div><p>La exposición en la web, con su stock y contacto directo.</p></li>
       <li class="carta"><figure><img src="obras/dental.jpg" alt="Demo de WhatsApp para una clínica dental, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Clínica dental</h3><span class="fam">WhatsApp</span></div><p>Demo en 3D de cómo contesta y agenda por WhatsApp.</p></li>
       <li class="carta"><figure><img src="obras/sis_anuncio.jpg" alt="Anuncio de captación de una academia online, con marca y cara difuminadas" width="480" height="600" loading="lazy" decoding="async" style="object-position:50% 20%"></figure><div class="t"><h3>Academia online</h3><span class="fam">Embudo</span></div><p>El anuncio que abre el embudo hasta la llamada.</p></li>
       <li class="carta"><figure><img src="obras/fisio.jpg" alt="Web de una clínica de fisioterapia, con la marca y el nombre difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Fisioterapia</h3><span class="fam">Web</span></div><p>Web con reserva de hora en tres pasos.</p></li>
       <li class="carta"><figure><img src="obras/tatuajes.jpg" alt="Web de un estudio de tatuajes, con el logo difuminado" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Estudio de tatuajes</h3><span class="fam">Web</span></div><p>Portada de trabajo real y reserva con cada tatuador.</p></li>
       <li class="carta"><figure><img src="obras/coach.jpg" alt="Landing de un entrenador personal, con nombre y cara difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Entrenador personal</h3><span class="fam">Landing</span></div><p>Landing que lleva directo a una conversación por WhatsApp.</p></li>
+      <li class="carta"><figure><img src="obras/motor.jpg" alt="Web de un concesionario de coches de ocasión, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Concesionario</h3><span class="fam">Web</span></div><p>La exposición en la web, con su stock y contacto directo.</p></li>
       <li class="carta"><figure><img src="obras/sis_panel.jpg" alt="Panel con cada registro del embudo, con nombres y cifras difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Panel del embudo</h3><span class="fam">CRM</span></div><p>Quién se registró, quién vio el vídeo y a quién escribir hoy.</p></li>
       <li class="carta"><figure><img src="obras/asistente.jpg" alt="Alta del asistente de WhatsApp de un negocio, con la marca difuminada" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Alta del asistente</h3><span class="fam">WhatsApp</span></div><p>Diez pasos para que el asistente conteste como el negocio.</p></li>
       <li class="carta"><figure><img src="obras/alta.jpg" alt="Alta de un cliente: marca, página y sistema de venta, con nombre y cara difuminados" width="960" height="600" loading="lazy" decoding="async"></figure><div class="t"><h3>Alta de un cliente</h3><span class="fam">Embudo</span></div><p>Las preguntas para montarle la marca, la página y el sistema de venta.</p></li>
