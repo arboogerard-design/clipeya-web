@@ -18,10 +18,10 @@ function pinta(ts){p=q?obj:p+(obj-p)*.16;if(Math.abs(obj-p)<.0004)p=obj;
     if(W<=760){const g=cx.createLinearGradient(0,caja.y,0,caja.y+caja.h*.22);g.addColorStop(0,C.cielo);g.addColorStop(1,C.cielo+'00');cx.fillStyle=g;cx.fillRect(0,caja.y-1,W,caja.h*.22+1)}pint=i}}
   pasos.forEach(e=>{const v=vis(p,+e.dataset.a,+e.dataset.b);e.style.opacity=v;e.style.visibility=v?'visible':'hidden';e.style.transform=`translateY(${(1-v)*14}px)`});
   pan.forEach(e=>{const v=sua(vis(p,+e.dataset.a,+e.dataset.b,.045));e.style.opacity=lim(v*1.6);e.style.visibility=v>.01?'visible':'hidden';e.style.transform=`scale(${mix(.16,1,v)})`;const d=e.querySelector('video');if(d){if(v>.3&&d.paused)d.play().catch(()=>{});if(v<.05&&!d.paused)d.pause()}});
-  cur.forEach(({e,m,s,a},k)=>{const K=a.k;let j=0;while(j<K.length-2&&p>K[j+1][0])j++;const A=K[j],B=K[Math.min(j+1,K.length-1)],u=sua(lim((p-A[0])/((B[0]-A[0])||1)));
+  const puestas=[];cur.forEach(({e,m,s,a},k)=>{const K=a.k;let j=0;while(j<K.length-2&&p>K[j+1][0])j++;const A=K[j],B=K[Math.min(j+1,K.length-1)],u=sua(lim((p-A[0])/((B[0]-A[0])||1)));
     const v=vis(p,K[0][0],K[K.length-1][0]);const bx=q?0:Math.sin(ts/900+k*2.1)*5,by=q?0:Math.cos(ts/1100+k*1.7)*4;
     const x=caja.x+mix(A[1],B[1],u)/100*caja.w+bx,y=caja.y+mix(A[2],B[2],u)/100*caja.h+by;s.textContent=u<.5?A[3]:B[3];
-    e.style.opacity=v;const an=s.offsetWidth+20;e.style.transform=`translate(${lim(x,8,W-an-8)}px,${lim(y,70,H-60)}px)`;
+    let yy=lim(y,70,H-60);if(W<=760&&v>.05){for(let n=0;n<4;n++){const o=puestas.find(o=>Math.abs(o-yy)<36);if(o===undefined)break;yy=o+36.5}puestas.push(yy)}e.style.opacity=v;const an=s.offsetWidth+20;e.style.transform=`translate(${lim(x,8,W-an-8)}px,${yy}px)`;
     const z=(a.z||[]).find(z=>p>=z[0]&&p<=z[1]);if(z){m.style.opacity=vis(p,z[0],z[1],.015)*.9;m.style.left=caja.x+z[2]/100*caja.w+'px';m.style.top=caja.y+z[3]/100*caja.h+'px';m.style.width=z[4]/100*caja.w+'px';m.style.height=z[5]/100*caja.h+'px'}else m.style.opacity=0});
   requestAnimationFrame(pinta)}
 addEventListener('scroll',leer,{passive:true});addEventListener('resize',medir);medir();carga();requestAnimationFrame(pinta);
