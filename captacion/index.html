@@ -1,7 +1,4 @@
 <!doctype html>
-<!-- CLIPEYA_CAPTACION · tramo 1 (P2, 1-dic-2026). Gerard (audio 15:21, sobre socio-de-crecimiento.com): «aquí está la solución… hay que hacer esto, lo que hace Carlos»;
-     «hay que atacar al dolor… el dolor de un empresario es el tiempo». Calco de socio-de-crecimiento.com (ref/): banda, hero, formulario en ventana.
-     Sin IA dicha, sin precios, sin prueba gratis ni garantía, sin casos inventados. Nada se envía: el formulario es local. -->
 <html lang="es">
 <head>
 <meta name="robots" content="noindex, nofollow">
@@ -62,7 +59,7 @@ h1 em{font-style:normal;color:var(--azul);text-shadow:0 0 28px rgba(91,140,255,.
 .hecho{text-align:center;padding:24px 6px 8px}
 .hecho .ok{width:58px;height:58px;border-radius:50%;background:rgba(91,140,255,.15);display:grid;place-items:center;margin:0 auto 16px}
 .hecho p{color:var(--gris);font-size:15px;line-height:1.6;margin-top:8px}
-.nota-local{font-size:12px;color:#5E6A86;text-align:center;margin-top:12px}
+.nota-local{font-size:15px;color:#A9B6D3;text-align:center;margin-top:16px}.nota-local a,.error a{color:#8FB4FF;text-decoration:underline;text-underline-offset:3px}
 
 section.blo{max-width:1440px;margin:0 auto;padding:110px 60px;position:relative}
 .ante{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#4FC3FF;margin-bottom:26px}
@@ -330,7 +327,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
     <input class="campo" name="nombre" placeholder="Nombre" autocomplete="name" required>
     <input class="campo" name="email" type="email" placeholder="Email" autocomplete="email" required>
     <div class="tel"><span class="pref">+34</span><input class="campo" name="telefono" type="tel" placeholder="Teléfono (WhatsApp)" autocomplete="tel" required></div>
-    <label class="acepto"><input type="checkbox" name="acepto"> <span>Acepto que me escribáis por WhatsApp para ver mi caso. <a href="#">Privacidad</a></span></label>
+    <label class="acepto"><input type="checkbox" name="acepto"> <span>Acepto que me escribáis por WhatsApp para ver mi caso. <a href="../privacidad.html" target="_blank" rel="noopener">Privacidad</a></span></label>
     <button class="enviar" type="submit">Quiero que me escribáis</button>
     <div class="error" id="error" aria-live="polite"></div>
    </form>
@@ -345,8 +342,7 @@ footer{border-top:1px solid rgba(91,140,255,.15);padding:28px 60px;display:flex;
 </div>
 
 <script>
-// Número de WhatsApp de Gerard (el mismo de la web de Clipeya), dato de PC1 del 2-dic. Si se deja vacío, el formulario avisa «falta configurar» y no sale nada.
-const WA_NUMERO = '34600235411';   // WhatsApp de Clipeya (el de Andy, mismo que el embudo y la bio; 6-dic)
+const WA_NUMERO = '34600235411', CRM = 'https://clientes.clipeya.com/api/lead';
 const frases=['Para negocios que ya venden','Lo montamos nosotros','Tú no tocas nada','Todos tus clientes en una pantalla','Nadie se queda sin respuesta'];
 const pista=document.getElementById('pista');pista.innerHTML=[...frases,...frases,...frases,...frases].map(f=>`<span>${f}</span>`).join('');
 const capa=document.getElementById('capa');
@@ -363,10 +359,16 @@ document.getElementById('form').addEventListener('submit',e=>{
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return err.textContent='Revisa el email.';
  if(!/^[6789]\d{8}$/.test(tel))return err.textContent='Escribe un móvil de 9 cifras.';
  if(!f.acepto.checked)return err.textContent='Marca la casilla para que podamos escribirte.';
- err.textContent='';document.getElementById('paso1').hidden=true;document.getElementById('paso2').hidden=false;
- document.getElementById('h-nom').textContent='Hecho, '+nombre.split(' ')[0]+'.';
- if(WA_NUMERO){open('https://wa.me/'+WA_NUMERO+'?text='+encodeURIComponent('Hola, soy '+nombre+'. Quiero recuperar tiempo en mi negocio.'),'_blank')}
- else document.getElementById('nota-wa').textContent='Falta configurar el número de WhatsApp de Clipeya (WA_NUMERO): no se ha enviado nada.';
+ err.textContent='';const bot=f.querySelector('.enviar'),antes=bot.textContent;bot.disabled=true;bot.textContent='Enviando…';
+ const wa='https://wa.me/'+WA_NUMERO+'?text='+encodeURIComponent('Hola, soy '+nombre+'. Quiero recuperar tiempo en mi negocio.');
+ const corta=new AbortController(),reloj=setTimeout(()=>corta.abort(),12000);
+ fetch(CRM,{method:'POST',headers:{'Content-Type':'application/json'},signal:corta.signal,body:JSON.stringify({evento:'la_quiero',nombre,whatsapp:tel,correo:email,producto:'Página de captación',demo:location.origin+location.pathname,consentimiento:true})})
+ .then(r=>{if(!r.ok)throw r.status;
+  document.getElementById('paso1').hidden=true;document.getElementById('paso2').hidden=false;
+  document.getElementById('h-nom').textContent='Hecho, '+nombre.split(' ')[0]+'.';
+  document.getElementById('nota-wa').innerHTML='¿Tienes prisa? <a href="'+wa+'" target="_blank" rel="noopener">Escríbenos tú por WhatsApp</a>.'})
+ .catch(()=>{err.innerHTML='No se ha podido enviar. <a href="'+wa+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a> y te contestamos.'})
+ .finally(()=>{clearTimeout(reloj);bot.disabled=false;bot.textContent=antes});
 });
 /* efectos al entrar en pantalla (tachado, texto que se escribe, pasos, camino del mapa) */
 const esc=document.getElementById('escribe');let escrito=false;
