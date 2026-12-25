@@ -1,0 +1,274 @@
+{
+ "hoja": {
+  "w": 640,
+  "h": 1792,
+  "alfa": true,
+  "t": 1798208276,
+  "avif_KB": 54,
+  "webp_KB": 78
+ },
+ "hoja_luz": {
+  "w": 640,
+  "h": 1792,
+  "alfa": true,
+  "t": 1798208288,
+  "avif_KB": 69,
+  "webp_KB": 95
+ },
+ "m_arena": {
+  "w": 1290,
+  "h": 1901,
+  "alfa": true,
+  "t": 1798207491,
+  "avif_KB": 67,
+  "webp_KB": 106
+ },
+ "m_arena_luz": {
+  "w": 1290,
+  "h": 1901,
+  "alfa": true,
+  "t": 1798207493,
+  "avif_KB": 77,
+  "webp_KB": 116
+ },
+ "m_basalto": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": false,
+  "t": 1798208263,
+  "avif_KB": 69,
+  "webp_KB": 91
+ },
+ "m_desierto_cerca": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798207950,
+  "avif_KB": 45,
+  "webp_KB": 71
+ },
+ "m_desierto_media": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798207825,
+  "avif_KB": 57,
+  "webp_KB": 92
+ },
+ "m_desierto_media_luz": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798207837,
+  "avif_KB": 59,
+  "webp_KB": 93
+ },
+ "m_puerta_cielo": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": false,
+  "t": 1798208156,
+  "avif_KB": 3,
+  "webp_KB": 11
+ },
+ "d_basalto": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": false,
+  "t": 1798208658,
+  "avif_KB": 130,
+  "webp_KB": 217
+ },
+ "d_puerta_cielo": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": false,
+  "t": 1798208515,
+  "avif_KB": 2,
+  "webp_KB": 14
+ },
+ "d_puerta_muro": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798208571,
+  "avif_KB": 247,
+  "webp_KB": 378
+ },
+ "d_puerta_muro_luz": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798208606,
+  "avif_KB": 232,
+  "webp_KB": 361
+ },
+ "m_desierto_fondo": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": false,
+  "t": 1798208744,
+  "avif_KB": 36,
+  "webp_KB": 59
+ },
+ "m_desierto_fondo_luz": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": false,
+  "t": 1798208748,
+  "avif_KB": 41,
+  "webp_KB": 68
+ },
+ "m_puerta_muro": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798208160,
+  "avif_KB": 197,
+  "webp_KB": 245
+ },
+ "m_puerta_muro_luz": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798208170,
+  "avif_KB": 187,
+  "webp_KB": 237
+ },
+ "m_portal_a": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798209390,
+  "avif_KB": 52,
+  "webp_KB": 81
+ },
+ "m_portal_a_luz": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798209393,
+  "avif_KB": 63,
+  "webp_KB": 93
+ },
+ "m_portal_b": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798209437,
+  "avif_KB": 51,
+  "webp_KB": 80
+ },
+ "m_portal_b_luz": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": true,
+  "t": 1798209443,
+  "avif_KB": 65,
+  "webp_KB": 95
+ },
+ "m_sala": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": false,
+  "t": 1798209478,
+  "avif_KB": 24,
+  "webp_KB": 44
+ },
+ "d_arena": {
+  "w": 2880,
+  "h": 1004,
+  "alfa": true,
+  "t": 1798209856,
+  "avif_KB": null,
+  "webp_KB": 116
+ },
+ "d_arena_luz": {
+  "w": 2880,
+  "h": 1004,
+  "alfa": true,
+  "t": 1798209858,
+  "avif_KB": null,
+  "webp_KB": 122
+ },
+ "d_desierto_cerca": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798209974,
+  "avif_KB": null,
+  "webp_KB": 8
+ },
+ "d_desierto_fondo": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": false,
+  "t": 1798209929,
+  "avif_KB": null,
+  "webp_KB": 85
+ },
+ "d_desierto_fondo_luz": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": false,
+  "t": 1798209932,
+  "avif_KB": null,
+  "webp_KB": 104
+ },
+ "d_desierto_media": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798209949,
+  "avif_KB": null,
+  "webp_KB": 36
+ },
+ "d_desierto_media_luz": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798209953,
+  "avif_KB": null,
+  "webp_KB": 39
+ },
+ "d_portal_a": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798209793,
+  "avif_KB": null,
+  "webp_KB": 115
+ },
+ "d_portal_a_luz": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": true,
+  "t": 1798209799,
+  "avif_KB": null,
+  "webp_KB": 131
+ },
+ "d_sala": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": false,
+  "t": 1798209828,
+  "avif_KB": null,
+  "webp_KB": 50
+ },
+ "d_sala_luz": {
+  "w": 2880,
+  "h": 1620,
+  "alfa": false,
+  "t": 1798209835,
+  "avif_KB": null,
+  "webp_KB": 68
+ },
+ "m_sala_luz": {
+  "w": 1290,
+  "h": 2796,
+  "alfa": false,
+  "t": 1798209482,
+  "avif_KB": null,
+  "webp_KB": 60
+ }
+}
