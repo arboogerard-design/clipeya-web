@@ -44,7 +44,7 @@ async function arrancar(renderer) {
   const ALTO = 2.9;
   const FILAS = [1.6, 4.9];
   const K = R / 6.2;  // escala respecto a la galería aprobada (distancias de cámara y niebla)
-  const OBRAS = {  // todo es trabajo real nuestro (grabado o capturado); marcas, caras, nombres y cifras de terceros, difuminados
+  const OBRAS = {  // trabajo nuestro, con marcas, caras, nombres y cifras de terceros difuminados; sis_* es una academia inventada, marcada [Ejemplo]
     nolessia_pc: { src: 'obras/nolessia_pc.jpg', video: 'obras/nolessia_pc.mp4', a: 1.6 },
     nolessia_movil: { src: 'obras/nolessia_movil.jpg', a: 390 / 844 },
     reformas_pc: { src: 'obras/reformas_pc.jpg', video: 'obras/reformas_pc.mp4', a: 1.6 },
@@ -54,7 +54,6 @@ async function arrancar(renderer) {
     sis_registro: { src: 'obras/sis_registro.jpg', a: 1.6 },
     sis_video: { src: 'obras/sis_video.jpg', a: 1.6 },
     sis_llamada: { src: 'obras/sis_llamada.jpg', a: 1.6 },
-    sis_panel: { src: 'obras/sis_panel.jpg', a: 1.6 },
     wa_panel: { src: 'obras/wa_panel.jpg', a: 1.6 },
     amida3d: { src: 'obras/amida3d.jpg', a: 1.6 },
     motor: { src: 'obras/motor.jpg', a: 1.6 },
@@ -66,7 +65,7 @@ async function arrancar(renderer) {
     alta: { src: 'obras/alta.jpg', a: 1.6 },
   };
   const FILA_A = ['nolessia_pc', 'nolessia_movil', 'sis_registro', 'sis_video', 'crm', 'wa_panel', 'amida3d', 'reformas_pc', 'motor', 'hueco'];
-  const FILA_B = ['sis_anuncio', 'sis_panel', 'dental', 'fisio', 'asistente', 'coach', 'tatuajes', 'alta', 'sis_llamada'];
+  const FILA_B = ['sis_anuncio', 'dental', 'fisio', 'asistente', 'coach', 'tatuajes', 'alta', 'sis_llamada'];
 
   const gestor = new THREE.LoadingManager();
   const cargador = new THREE.TextureLoader(gestor);
