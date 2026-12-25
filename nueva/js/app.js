@@ -36,28 +36,34 @@
 
   // ---- texto que entra y estado del menú ----
   var bl = $$('.bl');
-  if (r.classList.contains('mueve')) { var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('ve'); }); }, { threshold: 0.3 }); bl.forEach(function (b) { ob.observe(b); }); }
+  if (r.classList.contains('mueve')) { var ob = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('ve'); }); }, { threshold: innerWidth / innerHeight < 0.8 ? 0.08 : 0.3 }); bl.forEach(function (b) { ob.observe(b); }); }
   var mitos = $$('.mito'), rail = $$('.rail a'), fin = $('#contacto'), pend = false;
   var asiT = $('.asi-t');
   var arriba = function (o) { return o.offsetTop <= scrollY + 70 && o.offsetTop + o.offsetHeight > scrollY + 20; };
   var opA = $$('main .opaca:not(.vela)'), veA = $$('main .vela'), tx = $$('.portada .tx, .donde .tx, .mito .tx'), lineas = $$('.portada .tx>*, .donde h2, .donde li, .mito .tx>*, .asi h2, .asi li, .fin .tx>*');
   function estado() {
     pend = false;
-    // en el móvil, el texto que se va hacia arriba se apaga antes de cruzarse con la escultura
-    var h = innerHeight, mv = innerWidth / h < 0.8, tope = mv ? 74 : 88, sale = mv ? 46 : 52;
     // en cualquier pantalla, cada línea se apaga antes de tocar la cabecera: nunca hay texto encima de texto
-    lineas.forEach(function (l) {
-      if (mv && asiT.contains(l)) { if (l._ap) { l._ap = 0; l.style.opacity = ''; l.style.visibility = ''; } return; } // en el móvil «Así trabajamos» pasa por debajo de la cabecera, sin apagarse
-      var b = l.getBoundingClientRect(), o = b.bottom < -200 || b.top > h ? 1 : Math.max(0, Math.min(1, Math.max((b.top - tope) / sale, 1 - scrollY / 60)));
-      if (o < 1) { l._ap = 1; l.style.opacity = o.toFixed(3); l.style.visibility = o === 0 ? 'hidden' : ''; } else if (l._ap) { l._ap = 0; l.style.opacity = ''; l.style.visibility = ''; }
+    var h = innerHeight, mv = innerWidth / h < 0.8, c3 = mv && r.classList.contains('con3d'), tope = mv ? 74 : 88, sale = mv ? 46 : 52, pie = Math.max(82, Math.min(100, h * 0.1185)), pant = Math.max(window.__pan || h * 0.115 + innerWidth * 0.63, window.__panV || 0);
+    // en el móvil con 3D aguanta hasta el borde de la escultura o de la pantalla encendida: la última frase sigue ahí cuando ya ha entrado la siguiente
+    var alta = h, vale3 = lineas.map(function (l) {
+      if (mv && asiT.contains(l)) return 1; // en el móvil «Así trabajamos» pasa por debajo de la cabecera, sin apagarse
+      var b = l.getBoundingClientRect(); if (b.bottom < -200 || b.top > h) return 1;
+      if (l._t === undefined) { l._t = l.closest('.portada .tx, .donde .tx, .mito .tx'); l._b = !!l.closest('.bl-b'); }
+      var m = c3 && l._t ? Math.max(tope, Math.min(l._b ? pant : Math.max(h * 0.4, pant), h - pie - l._t.offsetHeight + l.offsetTop - 44)) : 0;
+      var o = Math.max(0, Math.min(1, Math.max((b.top - (m || tope)) / (m ? 40 : sale), 1 - scrollY / 60))); if (m && o > 0.15 && b.top < alta) alta = b.top; return o;
+    }); window.__altoT = c3 ? alta : 0; // lo más alto que se lee ahora: hasta ahí oscurece el 3D el fondo
+    lineas.forEach(function (l, i) { var o = vale3[i];
+      if (o < 1) { l._ap = 1; if (c3) l.style.transition = 'none'; l.style.opacity = o.toFixed(3); l.style.visibility = o === 0 ? 'hidden' : ''; } else if (l._ap) { l._ap = 0; l.style.opacity = ''; l.style.visibility = ''; l.style.transition = ''; }
     });
+    if (c3) tx.forEach(function (t) { t.style.opacity = ''; });
     // la pantalla encendida acaba en h*.115 + ancho*.6: su texto se apaga antes de tocarla, nunca le pasa por encima
-    if (mv) { var pan = h * 0.115 + innerWidth * 0.6 + 8; tx.forEach(function (t) { var b = t.getBoundingClientRect(); if (t._b === undefined) t._b = !!t.closest('.bl-b'); if (b.bottom > -50 && b.top < h * 1.2) t.style.opacity = Math.max(0, Math.min(1, t._b ? (b.top - pan) / 56 : (b.bottom / h - 0.52) / 0.2)); }); } var y = scrollY + innerHeight * 0.5, d = -1;
+    if (mv && !c3) { var pan = h * 0.115 + innerWidth * 0.6 + 8; tx.forEach(function (t) { var b = t.getBoundingClientRect(); if (t._b === undefined) t._b = !!t.closest('.bl-b'); if (b.bottom > -50 && b.top < h * 1.2) t.style.opacity = Math.max(0, Math.min(1, t._b ? (b.top - pan) / 56 : (b.bottom / h - 0.52) / 0.2)); }); } var y = scrollY + innerHeight * 0.5, d = -1;
     mitos.forEach(function (m, i) { if (y >= m.offsetTop && y < m.offsetTop + m.offsetHeight) d = i; });
     r.classList.toggle('pasada', scrollY > innerHeight * 0.7); r.classList.toggle('en-mitos', d >= 0); r.classList.toggle('en-form', y > fin.offsetTop); r.classList.toggle('en-opaca', opA.some(arriba)); var bA = asiT.getBoundingClientRect(); r.classList.toggle('en-vela', veA.some(arriba) || (mv && bA.top <= 72 && bA.bottom > 20));
     rail.forEach(function (a, i) { if (i === d) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   }
-  addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(estado); } }, { passive: true }); addEventListener('resize', estado); estado();
+  addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(estado); } }, { passive: true }); addEventListener('resize', estado); window.__texto = estado; estado();
 
   // ---- catálogo ----
   var tabs = $$('.tab'); var hoy = 0; function pon(i, foco) {
